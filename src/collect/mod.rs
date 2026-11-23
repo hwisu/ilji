@@ -1,5 +1,6 @@
 //! Source collectors. Each `scan(since)` lists candidates with a cheap change signature.
 
+pub mod antigravity;
 pub mod claude;
 pub mod codex;
 pub mod github;
@@ -10,7 +11,7 @@ use std::path::PathBuf;
 
 use crate::model::Candidate;
 
-pub const SOURCES: &[&str] = &["codex", "claude", "opencode", "pi", "github"];
+pub const SOURCES: &[&str] = &["codex", "claude", "opencode", "pi", "antigravity", "github"];
 
 /// What a scan may use besides the source's own files.
 pub struct ScanCtx<'a> {
@@ -27,6 +28,7 @@ pub fn root(source: &str) -> PathBuf {
         "codex" => crate::config::codex_home(),
         "claude" => crate::config::claude_projects(),
         "opencode" => crate::config::opencode_home(),
+        "antigravity" => crate::config::antigravity_home(),
         "github" => crate::config::data_dir().join("github-state.json"),
         _ => pi::sessions_dir(),
     }
@@ -40,6 +42,7 @@ pub fn scan(source: &str, ctx: &ScanCtx) -> anyhow::Result<Vec<Candidate>> {
         "claude" => claude::scan(&root, since),
         "opencode" => opencode::scan(&root, since),
         "pi" => pi::scan(&root, since),
+        "antigravity" => antigravity::scan(&root, since),
         "github" => github::scan(ctx),
         other => anyhow::bail!("unknown source {other:?}; use one of {SOURCES:?}"),
     }

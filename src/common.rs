@@ -7,8 +7,10 @@ use regex::Regex;
 use rusqlite::{Connection, OpenFlags};
 use serde_json::Value;
 
+/// Claude Code and Codex name MCP tools mcp__<server>__<tool>, OpenCode and pi <server>_<tool>,
+/// Antigravity mcp_<server>_<tool>.
 const SELF_TOOL_PREFIXES: &[&str] =
-    &["mcp__ilji__", "ilji_", "mcp__agent-history__", "mcp__agent_history__", "agent-history_", "agent_history_"];
+    &["mcp__ilji__", "mcp_ilji_", "ilji_", "mcp__agent-history__", "mcp__agent_history__", "agent-history_", "agent_history_"];
 const SELF_SERVERS: &[&str] = &["ilji", "agent-history", "agent_history"];
 
 /// Search output, however it was produced (MCP, the CLI in a shell, an eval script).
@@ -175,6 +177,7 @@ mod tests {
     #[test]
     fn self_detection() {
         assert!(is_self_tool("mcp__ilji__search"));
+        assert!(is_self_tool("mcp_ilji_search"));
         assert!(is_self_tool("agent-history.history_search"));
         assert!(!is_self_tool("Bash"));
         assert!(is_self_output("3 hits for 'x'\n\n### chunk 12 · codex · ..."));

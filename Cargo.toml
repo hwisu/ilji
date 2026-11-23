@@ -3,7 +3,7 @@ name = "ilji"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
-description = "Local search over Codex, Claude Code, OpenCode and pi session history, served over MCP"
+description = "Local search over Codex, Claude Code, OpenCode, pi and Antigravity session history, served over MCP"
 license = "MIT"
 repository = "https://github.com/hwisu/ilji"
 

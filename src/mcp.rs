@@ -13,7 +13,7 @@ use crate::render;
 use crate::search::{self, OpenArgs, Query};
 use crate::store::Store;
 
-const INSTRUCTIONS: &str = "ilji searches this machine's past Codex, Claude Code, OpenCode and pi sessions \
+const INSTRUCTIONS: &str = "ilji searches this machine's past Codex, Claude Code, OpenCode, pi and Antigravity sessions \
 (raw conversation turns and tool runs, secrets masked). Activity from the last few minutes is left out. \
 When the GitHub source is on, pull requests (body, reviews, failed checks with log excerpts) and failed \
 Actions runs are in it too (source \"github\", ids like github:owner/repo#123); look there before calling gh, \
@@ -35,7 +35,7 @@ pub struct SearchArgs {
     pub query: String,
     /// Number of sessions (or chunks with group=chunk) to return.
     pub k: Option<usize>,
-    /// codex | claude | opencode | pi | github
+    /// codex | claude | opencode | pi | antigravity | github
     pub source: Option<String>,
     /// Substring of the repo name or working directory.
     pub repo: Option<String>,
@@ -222,7 +222,7 @@ pub struct CompactServer {
 
 #[tool_router]
 impl CompactServer {
-    /// Past Codex, Claude Code, OpenCode and pi sessions. mode: search (q = words), open (q = chunk id,
+    /// Past Codex, Claude Code, OpenCode, pi and Antigravity sessions. mode: search (q = words), open (q = chunk id,
     /// e<event id> or session id), recent, files (q = path), fix (q = error text).
     #[tool(annotations(read_only_hint = true))]
     async fn ilji(&self, Parameters(a): Parameters<CompactArgs>) -> Result<CallToolResult, McpError> {

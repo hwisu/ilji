@@ -101,9 +101,9 @@ pub fn stats(s: &Stats, db: &std::path::Path) -> String {
     if s.last > 0.0 {
         out += &format!("range {} → {}\n", fmt_time(s.first, true), fmt_time(s.last, true));
     }
-    out += "source      sessions    events    chunks\n";
+    out += "source        sessions    events    chunks\n";
     for (src, sess, ev, ch) in &s.sources {
-        out += &format!("{src:<10} {sess:>9} {ev:>9} {ch:>9}\n");
+        out += &format!("{src:<12} {sess:>9} {ev:>9} {ch:>9}\n");
     }
     if s.forgotten > 0 {
         out += &format!("forgotten sessions: {}\n", s.forgotten);

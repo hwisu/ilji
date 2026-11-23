@@ -1,4 +1,4 @@
-//! ilji: search over local coding-agent history (Codex, Claude Code, OpenCode, pi), served over MCP.
+//! ilji: search over local coding-agent history (Codex, Claude Code, OpenCode, pi, Antigravity), served over MCP.
 
 mod chunk;
 mod collect;
@@ -25,7 +25,7 @@ use config::{Config, Group, Tools, config_path, db_path};
 use store::Store;
 
 #[derive(Parser)]
-#[command(name = "ilji", version, about = "Search your past Codex, Claude Code, OpenCode and pi sessions, locally.")]
+#[command(name = "ilji", version, about = "Search your past Codex, Claude Code, OpenCode, pi and Antigravity sessions, locally.")]
 struct Cli {
     /// Override a setting for this run, e.g. --set search.k=5 (repeatable). See `ilji config list`.
     #[arg(long = "set", global = true, value_name = "KEY=VALUE")]
@@ -47,7 +47,7 @@ enum Cmd {
         /// Rewrite every session, changed or not.
         #[arg(long)]
         full: bool,
-        /// Only these sources (codex, claude, opencode, pi, github).
+        /// Only these sources (codex, claude, opencode, pi, antigravity, github).
         #[arg(long = "source", value_name = "SOURCE")]
         sources: Vec<String>,
         #[arg(short, long)]
@@ -455,7 +455,7 @@ fn run() -> anyhow::Result<()> {
                     let path = collect::root(name);
                     let on = if cfg.source_enabled(name) { "on " } else { "off" };
                     let found = if path.exists() { "" } else { "  (not found)" };
-                    println!("{name:<9} {on}  {}{found}", path.display());
+                    println!("{name:<12} {on}  {}{found}", path.display());
                 }
             }
             Some(SourcesCmd::Enable { name }) => set_key(&format!("sources.{name}"), "true")?,
@@ -564,7 +564,7 @@ fn auto_embed(store: &Store, cfg: &Config, quiet: bool) {
 
 fn print_report(r: &ingest::Report) {
     for s in &r.sources {
-        println!("{:<9} found {:>5}  unchanged {:>5}  written {:>5}  chunks {:>7}", s.source, s.found, s.skipped, s.written, s.chunks);
+        println!("{:<11} found {:>5}  unchanged {:>5}  written {:>5}  chunks {:>7}", s.source, s.found, s.skipped, s.written, s.chunks);
     }
     if r.excluded > 0 {
         println!("excluded {}", r.excluded);

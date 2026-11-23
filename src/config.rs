@@ -101,6 +101,8 @@ pub struct Sources {
     pub claude: bool,
     pub opencode: bool,
     pub pi: bool,
+    /// The Antigravity CLI (agy).
+    pub antigravity: bool,
     /// Pull requests and Actions runs through the `gh` CLI. Off by default: the only source that
     /// uses the network.
     pub github: bool,
@@ -108,7 +110,7 @@ pub struct Sources {
 
 impl Default for Sources {
     fn default() -> Self {
-        Sources { codex: true, claude: true, opencode: true, pi: true, github: false }
+        Sources { codex: true, claude: true, opencode: true, pi: true, antigravity: true, github: false }
     }
 }
 
@@ -410,6 +412,7 @@ impl Config {
             "claude" => self.sources.claude,
             "opencode" => self.sources.opencode,
             "pi" => self.sources.pi,
+            "antigravity" => self.sources.antigravity,
             "github" => self.sources.github,
             _ => false,
         }
@@ -492,6 +495,11 @@ pub fn claude_projects() -> PathBuf {
 
 pub fn opencode_home() -> PathBuf {
     env_path("OPENCODE_DATA").unwrap_or_else(|| env_path("XDG_DATA_HOME").unwrap_or_else(|| home().join(".local/share")).join("opencode"))
+}
+
+/// agy keeps its data here and has no setting that moves it.
+pub fn antigravity_home() -> PathBuf {
+    home().join(".gemini/antigravity-cli")
 }
 
 pub fn now() -> f64 {

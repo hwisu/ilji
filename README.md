@@ -2,13 +2,14 @@
 
 *ilji* (일지, "work log") lets coding agents search what you and they did before.
 
-It reads the session history that Codex, Claude Code, OpenCode and pi already keep on your
-machine and indexes it as-is: conversation turns and tool runs, no summaries, no extra memory
+It reads the session history that Codex, Claude Code, OpenCode, pi and the Antigravity CLI already
+keep on your machine and indexes it as-is: conversation turns and tool runs, no summaries, no extra memory
 layer. Agents query it over MCP. You can query it from the shell. Nothing leaves the machine.
 
-- **One index for four agents.** Codex (app database and `.jsonl` / `.jsonl.zst` rollouts),
-  Claude Code (`~/.claude/projects`), OpenCode (`opencode*.db`, v1 and v2 tables, read directly)
-  and pi (`~/.pi/agent/sessions`).
+- **One index for five agents.** Codex (app database and `.jsonl` / `.jsonl.zst` rollouts),
+  Claude Code (`~/.claude/projects`), OpenCode (`opencode*.db`, v1 and v2 tables, read directly),
+  pi (`~/.pi/agent/sessions`) and the Antigravity CLI, `agy` (`~/.gemini/antigravity-cli/brain`
+  transcripts, with titles and workspaces from its summaries database, read-only).
 - **Pull requests and CI, optional.** With the GitHub source on, pull requests (body, reviews,
   comments, commits, changed files, failed checks with a log excerpt) and failed Actions runs of
   the repositories you work in are kept in the same index, so an agent finds "why did CI fail on
@@ -118,7 +119,7 @@ ilji --set search.hybrid=rrf search ...    # one run only
 
 | Setting | Default | What it does |
 |---|---|---|
-| `sources.{codex,claude,opencode,pi}` | on | which histories to read |
+| `sources.{codex,claude,opencode,pi,antigravity}` | on | which histories to read |
 | `sources.github` | off | pull requests and Actions runs through `gh` (the only source that uses the network) |
 | `github.repos` | ["auto"] | `owner/name` entries; `auto` adds the GitHub origins of clones your sessions ran in |
 | `github.interval_secs`, `github.max_calls` | 300, 300 | seconds between GitHub passes; API calls per pass (a first backfill spreads over passes) |
@@ -157,7 +158,10 @@ re-embeds instead of mixing vectors; `ilji embed --drop <key>` removes an old se
 Paths: the index is `~/.local/share/ilji/index.db` (`ILJI_HOME` or `--home` for the directory,
 `ILJI_DB` or `--db` for the file). Sources follow
 `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `OPENCODE_DATA` / `XDG_DATA_HOME`, `PI_CODING_AGENT_DIR` and
-`PI_CODING_AGENT_SESSION_DIR`.
+`PI_CODING_AGENT_SESSION_DIR`. Antigravity is always read from `~/.gemini/antigravity-cli`.
+
+Automated runs (a tool that calls an agent in a loop from its own working directory) are indexed
+like any session; keep them out with `ilji exclude add <that directory>`.
 
 ## How well it finds things
 
